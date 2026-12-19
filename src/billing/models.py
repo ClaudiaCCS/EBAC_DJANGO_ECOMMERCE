@@ -6,11 +6,11 @@ from accounts.models import GuestEmail
 
 User = settings.AUTH_USER_MODEL
 
-class BillingProfile(models.model):
+class BillingProfile(models.Model):
     user = models.OneToOneField(User, null=True, blank=True)
     email = models.EmailField()
     active = models.BooleanField(default=True)
     update = models.DateTimeField(auto_now=True)
-    timestap = models.DateTimeField(auto_now_add=True)
+    timestamp = models.DateTimeField(auto_now_add=True)
     customer_id = models.CharField(max_length=120, null=True, blank=True)
 

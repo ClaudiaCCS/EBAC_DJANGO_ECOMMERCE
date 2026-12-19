@@ -61,7 +61,7 @@ class OrderManager(models.Manager):
 
 
 class Order(models.Model):
-    billing_profile = models.FoerignKey(BillingProfile, null=True, blank=True)
+    billing_profile = models.ForeignKey(BillingProfile, null=True, blank=True)
     order_id = models.CharField(max_length=120, blank=True)
     shipping_address = models.ForeignKey(Address, related_name="shipping_address", null=True, blank=True)
     billing_address = models.ForeignKey(Address, related_name="billing_address", null=True, blank=True)
