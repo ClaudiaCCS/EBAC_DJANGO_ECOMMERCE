@@ -8,7 +8,7 @@ ADDRESS_TYPES = (
 )
 
 class Address(models.Model):
-    billing_profile = models.ForeignKey(BillingProfile)
+    billing_profile = models.ForeignKey(BillingProfile, on_delete=models.DO_NOTHING)
     name = models.CharField(max_length=120, null =True, help_text="Shipping to? Who is it for?")
     nickname = models.CharField(max_length=120, null =True, help_text="Internal Referenc Nickname")
     address_type = models.CharField(max_length=120, choices = ADDRESS_TYPES)
